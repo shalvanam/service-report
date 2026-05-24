@@ -1591,6 +1591,8 @@ function newReport(){
       setSync('',t('connected'));
       showToast(t('newOk')+data.counter);
       document.getElementById('reportDate').value=new Date().toISOString().slice(0,10);
+      // Save form data AFTER all fields are set
+      saveFormData();
     }
   }).catch(function(){
     setSync('error',t('connError'));showToast(t('newErr'));
@@ -2175,9 +2177,13 @@ function clearForm(keep){
         if(data&&data.counter!==undefined){
           counterVal=data.counter;
           document.getElementById('reportNum').value=data.counter;
+          saveFormData();
         }
       }).catch(function(){});
     }
+  }else{
+    // Keep mode (new report) — save the tech name + counter
+    saveFormData();
   }
 }
 
@@ -2188,45 +2194,36 @@ var FORM_KEY='spectro_form_data';
 var _saveTimer=null;
 
 function saveFormData(){
-  clearTimeout(_saveTimer);
-  _saveTimer=setTimeout(function(){
-    var data={};
-    // Simple fields
-    var fields=['factoryName','contactName','reportDate','deviceType','manufacturer','serialNum',
-      'workSubject','notes','techName','startTime','endTime','travelHours','travelKm','invoiceNum','reportNum'];
-    fields.forEach(function(id){
-      var el=document.getElementById(id);
-      if(el) data[id]=el.value;
-    });
-    // Checkboxes
-    data.callTypes=[];
-    document.querySelectorAll('input[type="checkbox"][name="callType"]').forEach(function(cb){
-      if(cb.checked) data.callTypes.push(cb.value);
-    });
-    // Work lines
-    data.workLines=[];
-    document.querySelectorAll('#workLines .wl textarea').forEach(function(ta){
-      data.workLines.push(ta.value);
-    });
-    // Items
-    data.items=[];
-    document.querySelectorAll('#itemsBody tr').forEach(function(tr){
-      var inputs=tr.querySelectorAll('input');
-      if(inputs.length>=3){
-        data.items.push({item:inputs[0].value,sku:inputs[1].value,qty:inputs[2].value});
-      }
-    });
-    // Signatures
-    try{
-      var tc=document.getElementById('sigTechCanvas');
-      var cc=document.getElementById('sigClientCanvas');
-      data.sigTech=tc.toDataURL();
-      data.sigClient=cc.toDataURL();
-    }catch(e){}
-    // Photos (save thumbnails only to keep localStorage small)
-    data.photos=reportPhotos.map(function(p){return{thumb:p.thumb,name:p.name||'',hd:!!p.hd}});
-    localStorage.setItem(FORM_KEY,JSON.stringify(data));
-  },500);
+  var data={};
+  var fields=['factoryName','contactName','reportDate','deviceType','manufacturer','serialNum',
+    'workSubject','notes','techName','startTime','endTime','travelHours','travelKm','invoiceNum','reportNum'];
+  fields.forEach(function(id){
+    var el=document.getElementById(id);
+    if(el) data[id]=el.value;
+  });
+  data.callTypes=[];
+  document.querySelectorAll('input[type="checkbox"][name="callType"]').forEach(function(cb){
+    if(cb.checked) data.callTypes.push(cb.value);
+  });
+  data.workLines=[];
+  document.querySelectorAll('#workLines .wl textarea').forEach(function(ta){
+    data.workLines.push(ta.value);
+  });
+  data.items=[];
+  document.querySelectorAll('#itemsBody tr').forEach(function(tr){
+    var inputs=tr.querySelectorAll('input');
+    if(inputs.length>=3){
+      data.items.push({item:inputs[0].value,sku:inputs[1].value,qty:inputs[2].value});
+    }
+  });
+  try{
+    var tc=document.getElementById('sigTechCanvas');
+    var cc=document.getElementById('sigClientCanvas');
+    data.sigTech=tc.toDataURL();
+    data.sigClient=cc.toDataURL();
+  }catch(e){}
+  data.photos=reportPhotos.map(function(p){return{thumb:p.thumb,name:p.name||'',hd:!!p.hd}});
+  try{localStorage.setItem(FORM_KEY,JSON.stringify(data))}catch(e){}
 }
 
 function restoreFormData(){
@@ -2773,9 +2770,14 @@ document.addEventListener('DOMContentLoaded',function(){
   if(!document.getElementById('reportDate').value){
     document.getElementById('reportDate').value=new Date().toISOString().slice(0,10);
   }
-  // Auto-save on any input change
-  document.getElementById('reportContent').addEventListener('input',saveFormData);
+  // Auto-save: on blur (leaving a field), change (checkboxes, dropdowns), and page hide
+  document.getElementById('reportContent').addEventListener('blur',saveFormData,true); // true = capture phase, catches all fields
   document.getElementById('reportContent').addEventListener('change',saveFormData);
+  // Safety net: save when page is about to close or go to background
+  window.addEventListener('beforeunload',saveFormData);
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='hidden') saveFormData();
+  });
   // Save signatures on mouse/touch up
   ['sigTech','sigClient'].forEach(function(id){
     var box=document.getElementById(id);
