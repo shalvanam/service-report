@@ -1257,6 +1257,7 @@ function applyFormData(data){
   });
   if(data.reportNum){
     document.getElementById('counterLoader').style.display='none';
+    loadedReportCounter=true; // protect this counter from being overwritten
   }
   // Checkboxes
   if(data.callTypes){
@@ -1522,6 +1523,7 @@ if(!localStorage.getItem(SK)&&DEFAULT_SHEET_URL){
   localStorage.setItem(SK,DEFAULT_SHEET_URL);
 }
 var connected=false;
+var loadedReportCounter=false; // true when counter came from loaded JSON - don't overwrite
 
 function showToast(msg,dur){
   var el=document.getElementById('toast');
@@ -1553,7 +1555,10 @@ function connectSheet(){
   fetchCounter('get').then(function(data){
     if(data&&data.counter!==undefined){
       connected=true;counterVal=data.counter;
-      document.getElementById('reportNum').value=data.counter;
+      // Only update counter display if not loaded from a report
+      if(!loadedReportCounter){
+        document.getElementById('reportNum').value=data.counter;
+      }
       document.getElementById('counterLoader').style.display='none';
       document.getElementById('btnNew').disabled=false;
       setSync('',t('connected'));
@@ -1583,6 +1588,7 @@ function disconnectSheet(){
 
 function newReport(){
   if(!connected){showToast(t('connectFirst'));return}
+  loadedReportCounter=false; // allow counter to be updated
   setSync('waiting',t('creating'));
   fetchCounter('increment').then(function(data){
     if(data&&data.counter!==undefined){
@@ -2146,6 +2152,7 @@ function confirmNewReport(){
 }
 
 function clearForm(keep){
+  loadedReportCounter=false; // allow counter to be updated
   document.querySelectorAll('input[type="text"],input[type="date"],input[type="time"],input[type="number"],textarea').forEach(function(el){
     if(el.id==='reportNum'&&keep)return;
     if(el.id==='sheetUrl'||el.id==='cfgUser'||el.id==='cfgPass'||el.id==='mailInput')return;
@@ -2191,6 +2198,17 @@ function clearForm(keep){
    Auto-Save / Restore Form Data
    ═══════════════════════════════════════════ */
 var FORM_KEY='spectro_form_data';
+
+// Test if localStorage actually works
+try{
+  localStorage.setItem('spectro_test','ok');
+  var testVal=localStorage.getItem('spectro_test');
+  if(testVal!=='ok') console.error('localStorage READ FAILED');
+  localStorage.removeItem('spectro_test');
+}catch(e){
+  console.error('localStorage BLOCKED:',e);
+  alert('localStorage is blocked — data will not be saved between sessions');
+}
 var _saveTimer=null;
 
 function saveFormData(){
@@ -2223,7 +2241,14 @@ function saveFormData(){
     data.sigClient=cc.toDataURL();
   }catch(e){}
   data.photos=reportPhotos.map(function(p){return{thumb:p.thumb,name:p.name||'',hd:!!p.hd}});
-  try{localStorage.setItem(FORM_KEY,JSON.stringify(data))}catch(e){}
+  try{
+    localStorage.setItem(FORM_KEY,JSON.stringify(data));
+    // Verify it was actually saved
+    var verify=localStorage.getItem(FORM_KEY);
+    if(!verify) console.error('SAVE VERIFY FAILED - data not in localStorage');
+  }catch(e){
+    console.error('SAVE ERROR:',e);
+  }
 }
 
 function restoreFormData(){
@@ -2238,9 +2263,10 @@ function restoreFormData(){
       var el=document.getElementById(id);
       if(el&&data[id]!==undefined) el.value=data[id];
     });
-    // If reportNum was restored, hide loader
+    // If reportNum was restored, hide loader and protect it
     if(data.reportNum){
       document.getElementById('counterLoader').style.display='none';
+      loadedReportCounter=true;
     }
     // Checkboxes
     if(data.callTypes){
@@ -2771,9 +2797,11 @@ document.addEventListener('DOMContentLoaded',function(){
     document.getElementById('reportDate').value=new Date().toISOString().slice(0,10);
   }
   // Auto-save: on blur (leaving a field), change (checkboxes, dropdowns), and page hide
-  document.getElementById('reportContent').addEventListener('blur',saveFormData,true); // true = capture phase, catches all fields
+  document.getElementById('reportContent').addEventListener('blur',saveFormData,true);
   document.getElementById('reportContent').addEventListener('change',saveFormData);
-  // Safety net: save when page is about to close or go to background
+  // Safety net: save every 2 seconds
+  setInterval(saveFormData,2000);
+  // Save when page is about to close or go to background
   window.addEventListener('beforeunload',saveFormData);
   document.addEventListener('visibilitychange',function(){
     if(document.visibilityState==='hidden') saveFormData();
