@@ -2211,7 +2211,6 @@ try{
 }
 var _saveTimer=null;
 
-var _saveCount=0;
 function saveFormData(){
   var data={};
   var fields=['factoryName','contactName','reportDate','deviceType','manufacturer','serialNum',
@@ -2244,10 +2243,11 @@ function saveFormData(){
   data.photos=reportPhotos.map(function(p){return{thumb:p.thumb,name:p.name||'',hd:!!p.hd}});
   try{
     localStorage.setItem(FORM_KEY,JSON.stringify(data));
-    _saveCount++;
-    document.title='Saves:'+_saveCount+' F:'+(data.factoryName||'-');
+    // Verify it was actually saved
+    var verify=localStorage.getItem(FORM_KEY);
+    if(!verify) console.error('SAVE VERIFY FAILED - data not in localStorage');
   }catch(e){
-    document.title='SAVE ERROR:'+e.message;
+    console.error('SAVE ERROR:',e);
   }
 }
 
