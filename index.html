@@ -2771,6 +2771,13 @@ async function sendFiles(){
    Init
    ═══════════════════════════════════════════ */
 document.addEventListener('DOMContentLoaded',function(){
+  // Request persistent storage to prevent Chrome from clearing localStorage
+  if(navigator.storage&&navigator.storage.persist){
+    navigator.storage.persist().then(function(granted){
+      if(granted) console.log('Persistent storage granted');
+      else console.log('Persistent storage denied');
+    });
+  }
   initSig('sigTech');initSig('sigClient');
   initSigColorButtons();
   renderMailList();
