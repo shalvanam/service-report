@@ -2538,7 +2538,7 @@ async function savePDF(){
     }
     var cust=(document.getElementById('factoryName').value||'Report').replace(/[^a-zA-Z0-9\u0590-\u05FF _-]/g,' ').replace(/\s+/g,' ').trim();
     var num=document.getElementById('reportNum').value||'0';
-    var dt=(document.getElementById('reportDate').value||new Date().toISOString().slice(0,10)).replace(/-/g,'.');
+    var dtRaw=document.getElementById('reportDate').value||new Date().toISOString().slice(0,10);var dt=dtRaw.slice(2,4)+dtRaw.slice(5,7)+dtRaw.slice(8,10);
     var fn=cust+' '+num+' '+dt+'.pdf';
     var pdfBlob=pdf.output('blob');
     // Store for send button
@@ -3258,7 +3258,7 @@ async function saveHybridPDF(){
     // ── SAVE FILE ──
     var cust=(document.getElementById('factoryName').value||'Report').replace(/[^a-zA-Z0-9\u0590-\u05FF _-]/g,' ').replace(/\s+/g,' ').trim();
     var numVal=document.getElementById('reportNum').value||'0';
-    var dt=(document.getElementById('reportDate').value||new Date().toISOString().slice(0,10)).replace(/-/g,'.');
+    var dtRaw=document.getElementById('reportDate').value||new Date().toISOString().slice(0,10);var dt=dtRaw.slice(2,4)+dtRaw.slice(5,7)+dtRaw.slice(8,10);
     var baseName=cust+' '+numVal+' '+dt;
     var fn=baseName+'.pdf';
     var pdfBlob=pdf.output('blob');
