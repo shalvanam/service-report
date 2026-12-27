@@ -29,7 +29,7 @@ Dictate a service report in Hebrew while driving. The app fills in the report, r
 
 ## Customer and instrument database (Google Sheet)
 
-- [ ] **Customers** tab: one row per customer, with contact person and email address
+- [ ] **Customers** tab: one row per customer, with contact person, email address, WhatsApp number and how they get reports
 - [ ] **Instruments** tab: one row per instrument: customer, type, manufacturer, serial number
 - [ ] Linked lists: customer filters the instrument types, type filters the serial numbers
 - [ ] Only one match left: fill it in automatically. Several left: ask which one
@@ -76,11 +76,13 @@ New settings for the voice app:
 - [ ] **Sending the report by email, with Outlook:** once it is signed and has its number, Outlook opens with the recipients, subject and PDF filled in, and the user taps send
   - Not sent in the background
   - The office is always a recipient
-  - Most customers get the report too: customer email address in the Customers tab, with a yes/no "send reports by email"
+  - Most customers get the report too: the Customers tab says how: email, WhatsApp, both or none
   - Extra people are suggested by instrument type (a setting: type -> people)
   - Before Outlook opens, the user can add or remove people for this report, by tap or by voice
   - Email text: before Outlook opens, the app asks "anything to add?" and puts the dictated text in the email
   - Email addresses are kept in the app settings or the Sheet, never in GitHub
+- [ ] **Sending by WhatsApp:** for customers who get it that way, WhatsApp opens with the PDF attached, and the user checks the chat and taps send
+  - To check: can the app open the right customer's chat with the PDF attached, or must the user pick the chat?
 
 ## Later, low priority
 
