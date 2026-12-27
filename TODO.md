@@ -63,7 +63,15 @@ New settings for the voice app:
   - Tap a line to open the old report, read-only, from its JSON file
   - "Copy from this report" button to start a new report with the same work and parts
 - [ ] **Working hours from the clock:** say "start" and "finish" on site and the hours fill in
+  - Forgotten: say the time instead ("I started at nine"). Times can still be changed by hand
+  - The start time is saved straight away, so closing the app does not lose it
+  - Travel the same way: "leaving now" and "arrived"
 - [ ] **Offline mode:** without signal, keep the dictation and report on the phone, then finish when back online (needs a way to handle the report number)
+  - Several reports can wait on the phone, with no fixed limit (photos take the most space)
+  - Each waiting report is a draft without a number. Back online, they take their numbers in order
+  - Then the app makes the final PDF and JSON and updates the Sheet
+  - Claude needs internet: offline, fill in field by field or keep the dictation for later
+  - Show clearly which reports are still waiting
 
 ## Later, low priority
 
@@ -80,7 +88,8 @@ New settings for the voice app:
 - [ ] Is Hebrew speech recognition good enough? Hardest: customer names, serial and part numbers, English words inside Hebrew
 - [ ] Where to keep the API key: app settings on the phone, or Apps Script properties?
 - [ ] Speak freely (needs Claude), or field by field (simple rules, no API cost)?
-- [ ] Offline: does the report wait for its number, or get a temporary one?
+- [ ] Offline: does speech to text in Hebrew work without internet on this phone?
+- [ ] Offline: what if the client needs the signed PDF on the spot, before there is a number?
 - [ ] Which extra ideas go into the first version, and which later?
 - [ ] Client signature: sign on the phone at the site, before or after dictating?
 - [ ] Should the PDF and JSON also be copied to Google Drive?
