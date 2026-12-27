@@ -40,6 +40,7 @@
 - PDF and JSON stay in the folders used today, visible in the file manager
 - Outlook is the default sending app, and nothing is sent without a tap
 - No API key, password, email address or customer data in GitHub (this repository is public)
+- The client normally signs after the report is dictated: dictate, check, client signs, save
 
 ## Open questions
 
@@ -47,7 +48,6 @@ Needed before building:
 
 - [ ] Is Hebrew speech recognition good enough? (Step 0 answers this)
 - [ ] API key: in the app settings on the phone (preferred so far) or in the Apps Script?
-- [ ] When does the client sign: before or after dictating? Dictating while driving usually means after the visit
 - [ ] Does anyone else use the app, or need it on an iPhone?
 
 Can wait:
@@ -164,6 +164,12 @@ Useful straight away as a backup, and needed for the move to the new app.
 - [ ] Make the PDF and JSON with the existing report code
 - [ ] Changing an old report: open its JSON, keep its number, save again
 - [ ] Fix: total work hours stay blank when a report is loaded from JSON
+
+**Signature:**
+
+- [ ] After the read-back, show the report and the signature box to the client
+- [ ] Report dictated after leaving the site: allow "save without signature", or keep it as a draft until the client signs
+- [ ] Before saving, say so if the client's signature is missing
 
 **Without signal:**
 
