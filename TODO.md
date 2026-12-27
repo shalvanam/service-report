@@ -59,9 +59,21 @@ New settings for the voice app:
 
 - [ ] **Report templates:** common jobs fill in the standard text and parts, so only the differences are dictated
 - [ ] **Service history:** choosing an instrument shows its last visit and what was done (needs each saved report logged in the Sheet)
-- [ ] **Service reminders:** the Sheet flags instruments due for service (needs a last service date and interval per instrument)
+  - A "Last visits" box under the serial number: date, report number, short summary
+  - Tap a line to open the old report, read-only, from its JSON file
+  - "Copy from this report" button to start a new report with the same work and parts
 - [ ] **Working hours from the clock:** say "start" and "finish" on site and the hours fill in
 - [ ] **Offline mode:** without signal, keep the dictation and report on the phone, then finish when back online (needs a way to handle the report number)
+
+## Later, low priority
+
+- [ ] **Service reminders:** the Sheet flags instruments due for service. This is the office's responsibility, so only a nice extra for the future
+
+## Files on the phone
+
+- [ ] Keep using the existing PDF and JSON folders, visible in the file manager (not a hidden app folder)
+- [ ] Choose the folders once; after that the app saves and reads without asking. Test this on the real phone in the first version
+- [ ] Old reports open from the phone first, so it works without signal
 
 ## Open questions
 
