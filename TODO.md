@@ -74,6 +74,11 @@ New settings for the voice app:
   - Show clearly which reports are still waiting
   - Client needs the PDF on the spot without signal: rare, so no special solution in the first version. The client signs on the phone and gets the PDF once it has a number
 
+- [ ] **Sending the report by email** (details still to be discussed): once it is signed and has its number, the app offers to send the PDF
+  - Option A: Outlook opens with the recipients, subject and PDF filled in, and the user taps send. Simplest
+  - Option B: the app sends in the background after asking "send now?". Needs the email account connected
+  - Uses the recipients list already in the app
+
 ## Later, low priority
 
 - [ ] **Service reminders:** the Sheet flags instruments due for service. This is the office's responsibility, so only a nice extra for the future
@@ -96,6 +101,7 @@ New settings for the voice app:
 - [ ] Should the PDF and JSON also be copied to Google Drive?
 - [ ] Changing an old report by voice: how to choose which one?
 - [ ] Does anyone else use the app, or need an iPhone version?
+- [ ] Email: Outlook with one tap, or sent in the background? Does the list of recipients change per customer?
 
 ## First version and test
 
