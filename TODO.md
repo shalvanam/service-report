@@ -54,6 +54,8 @@ New settings for the voice app:
 - [ ] API key field, if the key is kept on the phone
 - [ ] Voice: language, reading aloud on/off
 - [ ] Refresh the customer and instrument lists
+- [ ] Default sending app: Outlook, can be changed (for example to Gmail)
+- [ ] Which other sending apps to show as buttons: Gmail, WhatsApp
 
 ## Extra ideas
 
@@ -81,6 +83,9 @@ New settings for the voice app:
   - Before Outlook opens, the user can add or remove people for this report, by tap or by voice
   - Email text: before Outlook opens, the app asks "anything to add?" and puts the dictated text in the email
   - Email addresses are kept in the app settings or the Sheet, never in GitHub
+- [ ] **Send screen:** one main button for the default app (Outlook), and "Also send with" buttons for Gmail and WhatsApp
+  - The same report can be sent more than once, with different apps
+  - A customer marked as WhatsApp in the Customers tab gets the WhatsApp button suggested
 - [ ] **Sending by WhatsApp:** for customers who get it that way, WhatsApp opens with the PDF attached, and the user checks the chat and taps send
   - To check: can the app open the right customer's chat with the PDF attached, or must the user pick the chat?
 
