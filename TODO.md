@@ -72,6 +72,7 @@ New settings for the voice app:
   - Then the app makes the final PDF and JSON and updates the Sheet
   - Claude needs internet: offline, fill in field by field or keep the dictation for later
   - Show clearly which reports are still waiting
+  - Client needs the PDF on the spot without signal: rare, so no special solution in the first version. The client signs on the phone and gets the PDF once it has a number
 
 ## Later, low priority
 
@@ -89,7 +90,6 @@ New settings for the voice app:
 - [ ] Where to keep the API key: app settings on the phone, or Apps Script properties?
 - [ ] Speak freely (needs Claude), or field by field (simple rules, no API cost)?
 - [ ] Offline: does speech to text in Hebrew work without internet on this phone?
-- [ ] Offline: what if the client needs the signed PDF on the spot, before there is a number?
 - [ ] Which extra ideas go into the first version, and which later?
 - [ ] Client signature: sign on the phone at the site, before or after dictating?
 - [ ] Should the PDF and JSON also be copied to Google Drive?
