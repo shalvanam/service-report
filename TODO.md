@@ -55,12 +55,21 @@ New settings for the voice app:
 - [ ] Voice: language, reading aloud on/off
 - [ ] Refresh the customer and instrument lists
 
+## Extra ideas
+
+- [ ] **Report templates:** common jobs fill in the standard text and parts, so only the differences are dictated
+- [ ] **Service history:** choosing an instrument shows its last visit and what was done (needs each saved report logged in the Sheet)
+- [ ] **Service reminders:** the Sheet flags instruments due for service (needs a last service date and interval per instrument)
+- [ ] **Working hours from the clock:** say "start" and "finish" on site and the hours fill in
+- [ ] **Offline mode:** without signal, keep the dictation and report on the phone, then finish when back online (needs a way to handle the report number)
+
 ## Open questions
 
 - [ ] Is Hebrew speech recognition good enough? Hardest: customer names, serial and part numbers, English words inside Hebrew
 - [ ] Where to keep the API key: app settings on the phone, or Apps Script properties?
 - [ ] Speak freely (needs Claude), or field by field (simple rules, no API cost)?
-- [ ] No signal while driving: keep the dictation and finish the report later?
+- [ ] Offline: does the report wait for its number, or get a temporary one?
+- [ ] Which extra ideas go into the first version, and which later?
 - [ ] Client signature: sign on the phone at the site, before or after dictating?
 - [ ] Should the PDF and JSON also be copied to Google Drive?
 - [ ] Changing an old report by voice: how to choose which one?
