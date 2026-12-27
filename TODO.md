@@ -40,6 +40,7 @@
 - PDF and JSON stay in the folders used today, visible in the file manager
 - Outlook is the default sending app, and nothing is sent without a tap
 - No API key, password, email address or customer data in GitHub (this repository is public)
+- One user for now, on Android
 - The client normally signs after the report is dictated: dictate, check, client signs, save
 
 ## Open questions
@@ -48,7 +49,6 @@ Needed before building:
 
 - [ ] Is Hebrew speech recognition good enough? (Step 0 answers this)
 - [ ] API key: in the app settings on the phone (preferred so far) or in the Apps Script?
-- [ ] Does anyone else use the app, or need it on an iPhone?
 
 Can wait:
 
@@ -225,6 +225,11 @@ Useful straight away as a backup, and needed for the move to the new app.
 
 - [ ] Collect examples of the common jobs
 - [ ] Each template fills in the standard text and parts, so only the differences are dictated
+
+**Other users (decide later)**
+
+- [ ] Keep names, addresses, keys and the Sheet address in settings, not fixed in the code, so adding users later is easy
+- [ ] Each user has their own login and API key
 
 ## Low priority
 
