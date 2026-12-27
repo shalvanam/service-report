@@ -77,6 +77,7 @@ New settings for the voice app:
 ## Later, low priority
 
 - [ ] **Service reminders:** the Sheet flags instruments due for service. This is the office's responsibility, so only a nice extra for the future
+- [ ] **Voice photo notes:** say "photo", take the picture, then speak a short caption that becomes the photo's name
 
 ## Files on the phone
 
