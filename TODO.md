@@ -73,10 +73,8 @@ New settings for the voice app:
   - Claude needs internet: offline, fill in field by field or keep the dictation for later
   - Show clearly which reports are still waiting
   - Client needs the PDF on the spot without signal: rare, so no special solution in the first version. The client signs on the phone and gets the PDF once it has a number
-
-- [ ] **Sending the report by email** (details still to be discussed): once it is signed and has its number, the app offers to send the PDF
-  - Option A: Outlook opens with the recipients, subject and PDF filled in, and the user taps send. Simplest
-  - Option B: the app sends in the background after asking "send now?". Needs the email account connected
+- [ ] **Sending the report by email, with Outlook:** once it is signed and has its number, Outlook opens with the recipients, subject and PDF filled in, and the user taps send
+  - Not sent in the background
   - Uses the recipients list already in the app
 
 ## Later, low priority
@@ -101,7 +99,7 @@ New settings for the voice app:
 - [ ] Should the PDF and JSON also be copied to Google Drive?
 - [ ] Changing an old report by voice: how to choose which one?
 - [ ] Does anyone else use the app, or need an iPhone version?
-- [ ] Email: Outlook with one tap, or sent in the background? Does the list of recipients change per customer?
+- [ ] Email: one recipients list for all reports, or an address per customer plus the office?
 
 ## First version and test
 
